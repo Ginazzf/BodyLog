@@ -301,7 +301,7 @@ input[type="date"]::-webkit-calendar-picker-indicator{opacity:0!important;width:
 .nut-hero{background:linear-gradient(135deg,#edf3ff,#f8faff);border-radius:17px;padding:19px;text-align:center;margin:12px 0}.nut-hero strong{display:block;font-size:31px;color:#253e72}.nut-hero small{color:#70829e}.nut-mode{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:12px 0}.nut-mode button{font-size:12px;padding:10px 3px;background:#f0f3f9;color:#50627c}.nut-mode button.on{background:#dfeafa;color:#27599e;box-shadow:inset 0 0 0 1px #a7c3ec}.nut-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.nut-tile{border-radius:14px;padding:15px 12px}.nut-tile b{display:block;font-size:14px}.nut-tile strong{font-size:26px;display:inline-block;margin-top:6px}.nut-tile small{font-size:11px}.nut-track{height:6px;background:#ffffffb8;border-radius:9px;margin-top:10px;overflow:hidden}.nut-track i{display:block;height:100%;border-radius:9px;background:currentColor}.nut-food{display:grid;grid-template-columns:1fr 1fr;gap:9px}.nut-food-card{background:#f7f9fd;border:1px solid #e7ecf4;border-radius:12px;padding:12px}.nut-food-card .emoji{font-size:29px}.nut-food-card b{display:block;font-size:13px;color:#304562;margin:6px 0}.nut-food-card small{display:block;color:#687b95;font-size:11px;line-height:1.6}.nut-calc{display:grid;grid-template-columns:1fr 95px;gap:8px}.nut-calc input,.nut-calc select{min-width:0}.nut-result{background:#edf5fc;border-radius:12px;padding:12px;line-height:1.9;font-size:13px;color:#34516e}.nut-note{font-size:11px;line-height:1.7;color:#7b8ba2;margin-top:10px}
 
 .nut-food-card{cursor:pointer;text-align:left;width:100%;font:inherit}.nut-food-card:active{background:#e9f1fd}.nut-track{color:#527db9}.nut-tile strong{font-size:22px}.nut-tile .nut-percent{display:block;font-size:11px;margin-top:5px}.nut-food-card small{word-break:break-word}.nut-food-card .nut-food-actions{display:flex;justify-content:space-between;align-items:center}.nut-food-card .nut-food-actions button{padding:3px 7px;font-size:11px}.nut-log-row{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e8edf5;padding:10px 0;gap:10px}.nut-log-row button{font-size:12px;padding:7px 9px}.nut-food{max-height:440px;overflow-y:auto}.nut-hero .nut-track{margin-top:12px}#nutDate{margin-bottom:8px}#nutEditor[hidden],#nutPortion[hidden]{display:none!important}
-</style></head><body><main><header class="head"><div><div class="sub">PERSONAL WEIGHT JOURNAL</div><div class="brand">BODYLOG<span style="color:#7193ca">.</span></div></div><span class="pill">LIGHT / 1.7.22</span></header>
+</style></head><body><main><header class="head"><div><div class="sub">PERSONAL WEIGHT JOURNAL</div><div class="brand">BODYLOG<span style="color:#7193ca">.</span></div></div><span class="pill">LIGHT / 1.7.23</span></header>
 <section id="home" class="page active"><div class="panel"><div class="sectiontitle">Daily Entry</div><div class="sub">记录体重和今天的运动</div><label>DATE</label><input id="entryDate" type="date"><label id="entryWeightLabel">WEIGHT · KG</label><input id="entryWeight" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" pattern="[0-9]*[.,]?[0-9]*" placeholder="例如 60.7"><textarea id="entryMood" hidden></textarea><label>TODAY'S WORKOUT</label><textarea id="entryWorkout" placeholder="今天练了什么？动作、重量、组数、时长……"></textarea><div class="entry-actions"><button class="outline" id="saveOnly">保存</button><button class="primary" id="saveEntry">生成卡片 →</button></div></div></section>
 <section id="trends" class="page"><div class="panel"><div class="row"><div class="sectiontitle">Weight Trends</div></div><div class="rangebar" id="rangebar"><button data-range="7">7天</button><button data-range="30" class="active">30天</button><button data-range="90">90天</button><button data-range="all">全部</button><button data-range="phase">当前阶段</button></div><div class="grid"><div><label>FROM</label><input id="fromDate" type="date"></div><div><label>TO</label><input id="toDate" type="date"></div></div><p class="sub" style="margin:12px 0 5px">点击曲线上的点，添加旅行或饮食备注</p><div class="row chart-tools" style="justify-content:space-between;align-items:center"><label class="chart-toggle"><input id="hideYAxis" type="checkbox"> 隐藏体重刻度</label><button id="exportTrend" class="outline" type="button">生成图片 ↗</button></div><div id="chartWrap"><svg class="chart" id="chart" viewBox="0 0 350 270"></svg></div><div class="grid"><div class="metric"><span class="muted">区间变化</span><strong id="periodChange">—</strong></div><div class="metric"><span class="muted">区间记录</span><strong id="periodRecords">—</strong></div></div></div><div id="historicalPhaseList"></div>
 <div class="panel"><div class="row"><div class="sectiontitle" id="phaseHeading">Current Phase</div><span class="phase-badge ongoing">正在进行</span></div><div class="sub" id="phaseDates">在设置中创建当前阶段</div><div class="grid" style="margin:14px 0"><div class="metric"><span class="muted">阶段变化</span><strong id="phaseChange">—</strong></div><div class="metric"><span class="muted">距离目标</span><strong id="goalRemain">—</strong></div></div><div class="statline"><div id="progressBar" style="width:0"></div></div><p class="muted" id="phaseProgress">设置目标后显示进度</p></div>
@@ -772,7 +772,7 @@ $('weightUnit').onchange=()=>{
  data.settings.weightUnit=next;
  save();updateUnitLabels();$('historicalPhaseGoalLabel').textContent='阶段目标体重 · '+next.toUpperCase();render();toast('已切换为 '+next+'，历史数据保持不变');
 };
-$('saveSettings').onclick=()=>{const h=Number($('height').value),g=$('phaseGoal').value===''?null:storeWeight(Number($('phaseGoal').value)),start=$('phaseStart').value,end=$('phaseEnd').value;if($('recordLowStart').value&&!validDate($('recordLowStart').value))return toast('历史新低起始日期无效');if(h<80||h>250||g!==null&&(g<20||g>400)||start&&end&&start>end)return toast('请检查身高、目标或日期');data.settings={...data.settings,height:h,phaseName:$('phaseName').value.trim(),phaseStart:start,phaseEnd:end,phaseGoal:g,recordLowStart:$('recordLowStart').value,phaseMethod:$('phaseMethod').value.trim(),phaseWaistStart:$('phaseWaistStart').value,phaseWaistEnd:$('phaseWaistEnd').value,weightUnit:unit()};if(save()){render();renderNutrition();toast('设置已保存')}};function download(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000)}$('export').onclick=async()=>{try{const photos=await photoAll();download(new Blob([JSON.stringify({app:'BodyLog',version:'1.7.22',exportedAt:new Date().toISOString(),...data,photos},null,2)],{type:'application/json'}),'BodyLog-backup-'+TODAY+'.json');toast('备份已导出（含 '+photos.length+' 张照片）')}catch(err){alert('备份失败：'+err.message)}};$('import').onchange=async e=>{const file=e.target.files?.[0];if(!file)return;try{const obj=JSON.parse(await file.text());if(!Array.isArray(obj.weights)||!Array.isArray(obj.workouts))throw Error('文件结构不符合要求');const weights=obj.weights.map(w=>({...w,weight:Number(w.weight)}));if(weights.some(w=>!validDate(w.date)||!Number.isFinite(w.weight)||w.weight<20||w.weight>400))throw Error('体重记录日期或数值无效');if(!confirm('导入将覆盖当前记录，建议先导出备份。确认继续？'))return;data={weights,workouts:obj.workouts,nutFoods:Array.isArray(obj.nutFoods)?obj.nutFoods:[],nutLogs:obj.nutLogs||{},nutModes:obj.nutModes||{},settings:{...fresh().settings,...(obj.settings||{})},quotes:obj.quotes||{},historicalPhases:Array.isArray(obj.historicalPhases)?obj.historicalPhases:[],
+$('saveSettings').onclick=()=>{const h=Number($('height').value),g=$('phaseGoal').value===''?null:storeWeight(Number($('phaseGoal').value)),start=$('phaseStart').value,end=$('phaseEnd').value;if($('recordLowStart').value&&!validDate($('recordLowStart').value))return toast('历史新低起始日期无效');if(h<80||h>250||g!==null&&(g<20||g>400)||start&&end&&start>end)return toast('请检查身高、目标或日期');data.settings={...data.settings,height:h,phaseName:$('phaseName').value.trim(),phaseStart:start,phaseEnd:end,phaseGoal:g,recordLowStart:$('recordLowStart').value,phaseMethod:$('phaseMethod').value.trim(),phaseWaistStart:$('phaseWaistStart').value,phaseWaistEnd:$('phaseWaistEnd').value,weightUnit:unit()};if(save()){render();renderNutrition();toast('设置已保存')}};function download(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000)}$('export').onclick=async()=>{try{const photos=await photoAll();download(new Blob([JSON.stringify({app:'BodyLog',version:'1.7.23',exportedAt:new Date().toISOString(),...data,photos},null,2)],{type:'application/json'}),'BodyLog-backup-'+TODAY+'.json');toast('备份已导出（含 '+photos.length+' 张照片）')}catch(err){alert('备份失败：'+err.message)}};$('import').onchange=async e=>{const file=e.target.files?.[0];if(!file)return;try{const obj=JSON.parse(await file.text());if(!Array.isArray(obj.weights)||!Array.isArray(obj.workouts))throw Error('文件结构不符合要求');const weights=obj.weights.map(w=>({...w,weight:Number(w.weight)}));if(weights.some(w=>!validDate(w.date)||!Number.isFinite(w.weight)||w.weight<20||w.weight>400))throw Error('体重记录日期或数值无效');if(!confirm('导入将覆盖当前记录，建议先导出备份。确认继续？'))return;data={weights,workouts:obj.workouts,nutFoods:Array.isArray(obj.nutFoods)?obj.nutFoods:[],nutLogs:obj.nutLogs||{},nutModes:obj.nutModes||{},settings:{...fresh().settings,...(obj.settings||{})},quotes:obj.quotes||{},historicalPhases:Array.isArray(obj.historicalPhases)?obj.historicalPhases:[],
  pointNotes:obj.pointNotes||{},entries:obj.entries&&typeof obj.entries==='object'&&!Array.isArray(obj.entries)?obj.entries:{}};if(save()){if(Array.isArray(obj.photos)){await photoReplace(obj.photos.filter(p=>p&&typeof p.id==='string'&&validDate(p.date)&&typeof p.image==='string'&&p.image.startsWith('data:image/')))}fillSettings();loadEntry(TODAY);render();toast('历史数据已导入')} }catch(err){alert('导入失败：'+err.message)}finally{e.target.value=''}};
 function rounded(ctx,x,y,w,h,r,fill){ctx.fillStyle=fill;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill()}function lines(ctx,str,x,y,maxWidth,lineHeight,maxLines){let parts=[],line='';for(const ch of String(str)){if(ctx.measureText(line+ch).width>maxWidth&&line){parts.push(line);line=ch}else line+=ch}if(line)parts.push(line);parts.slice(0,maxLines).forEach((s,i)=>ctx.fillText(s,x,y+i*lineHeight))}
 function makeReportImage(){
@@ -1032,7 +1032,7 @@ loadEntry(TODAY);render();if('serviceWorker'in navigator&&location.protocol.star
 }
 
 $('hideYAxis').onchange=renderChart;
-function drawJourneyChart(ctx,a,phases,setFont){
+function drawJourneyChart(ctx,a,phases,setFont,hidden,wrap){
  const L=160,R=1300,T=370,B=930,W=R-L,H=B-T;
  const text=(v,x,y,size=32,color='#64758d',align='left',weight='400')=>{setFont(weight,size);ctx.fillStyle=color;ctx.textAlign=align;ctx.fillText(v,x,y);ctx.textAlign='left'};
  const line=(x,y,xx,yy,color,width=2)=>{ctx.strokeStyle=color;ctx.lineWidth=width;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(xx,yy);ctx.stroke()};
@@ -1045,19 +1045,38 @@ function drawJourneyChart(ctx,a,phases,setFont){
  const x=d=>last===first?(L+R)/2:L+Math.max(0,Math.min(1,(day(d)-first)/(last-first)))*W;
  const colors=['#8ba7d3','#8dc7b6','#d3b28b'];
  const delta=vals.at(-1)-vals[0];
+ if(!hidden){
  text('区间体重变化',65,205,30);text((delta>0?'+':'')+delta.toFixed(1)+' '+unit(),65,265,56,'#426d9e','left','700');
  text('最低体重',540,205,30);text(minV.toFixed(1)+' '+unit(),540,265,56,'#426d9e','left','700');
  text('记录天数',1020,205,30);text(String(a.length),1020,265,56,'#426d9e','left','700');
+ }
  const visible=phases.filter(p=>phaseOverlapsSelected(p,a[0].date,a.at(-1).date,phases));
  visible.forEach(p=>{const l=x(p.start),r=x(p.end||TODAY),color=colors[phases.indexOf(p)%3];ctx.globalAlpha=.12;ctx.fillStyle=color;ctx.fillRect(l,T,r-l,H);ctx.globalAlpha=1;ctx.fillStyle=color;ctx.fillRect(l,1010,r-l,20);if(r-l>110)text('Phase '+(phases.indexOf(p)+1),(l+r)/2,1070,29,'#52627c','center')});
- for(let i=0;i<=Math.round((high-low)/step);i++){const v=high-i*step,yy=y(v);ctx.setLineDash([9,9]);line(L,yy,R,yy,'#dce4ef');ctx.setLineDash([]);if(!$('hideYAxis').checked)text(v.toFixed(step<.1?2:step===.25?2:1),L-16,yy+10,30,'#64758d','right')}
+ for(let i=0;i<=Math.round((high-low)/step);i++){const v=high-i*step,yy=y(v);ctx.setLineDash([9,9]);line(L,yy,R,yy,'#dce4ef');ctx.setLineDash([]);if(!hidden)text(v.toFixed(step<.1?2:step===.25?2:1),L-16,yy+10,30,'#64758d','right')}
  const pts=a.map((w,i)=>[x(w.date),y(vals[i])]);
  ctx.beginPath();ctx.moveTo(pts[0][0],B);pts.forEach(p=>ctx.lineTo(...p));ctx.lineTo(pts.at(-1)[0],B);ctx.closePath();ctx.fillStyle='#5d82bd15';ctx.fill();
  ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(...p):ctx.moveTo(...p));ctx.strokeStyle='#527bb4';ctx.lineWidth=5;ctx.lineJoin='round';ctx.lineCap='round';ctx.stroke();
  const key=new Set([0,a.length-1,vals.indexOf(minV)]);visible.forEach(p=>{const i=a.findIndex(w=>w.date>=p.start);if(i>=0)key.add(i)});
  const occupied=[];const label=(v,xx,yy)=>{setFont('600',32);const width=ctx.measureText(v).width+20;const cx=Math.max(L+width/2,Math.min(R-width/2,xx));for(const offset of [-25,-65,55,95,-105]){const base=yy+offset,rect=[cx-width/2,base-35,cx+width/2,base+7];if(rect[1]<T-45||rect[3]>B+12||occupied.some(b=>rect[0]<b[2]&&rect[2]>b[0]&&rect[1]<b[3]&&rect[3]>b[1]))continue;occupied.push(rect);ctx.fillStyle='#ffffffee';ctx.fillRect(rect[0],rect[1],width,42);text(v,cx,base,32,'#426d9e','center','600');return}};
  pts.forEach(([xx,yy],i)=>{const note=data.pointNotes[a[i].date];if(a.length<=30||key.has(i)||note){ctx.beginPath();ctx.arc(xx,yy,note?9:key.has(i)?8:5,0,Math.PI*2);ctx.fillStyle=note?'#d68a50':'#527bb4';ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke()}});
- [...key].forEach(i=>label(vals[i].toFixed(1),...pts[i]));
+ // Place full note labels inside the plot, with collision-aware callouts.
+ const intersects=(r,b)=>r[0]<b[2]&&r[2]>b[0]&&r[1]<b[3]&&r[3]>b[1];
+ pts.forEach(([xx,yy],i)=>{
+  const note=data.pointNotes[a[i].date];if(!note)return;
+  const lines=wrap(note,300,'600',30),width=Math.min(320,Math.max(...lines.map(v=>ctx.measureText(v).width))+20),height=lines.length*38+12;
+  let best=null,score=Infinity;
+  for(let top=T+8;top+height<=B;top+=20)for(let left=L+5;left+width<=R;left+=20){
+   const r=[left,top,left+width,top+height];
+   const cost=Math.hypot(left+width/2-xx,top+height/2-yy)+occupied.filter(b=>intersects(r,b)).length*100000+pts.filter(([px,py])=>px>=left-8&&px<=left+width+8&&py>=top-8&&py<=top+height+8).length*180;
+   if(cost<score){score=cost;best=r}
+  }
+  if(!best)return;
+  occupied.push(best);const [left,top,right,bottom]=best;
+  line(xx,yy,Math.max(left,Math.min(right,xx)),Math.max(top,Math.min(bottom,yy)),'#d68a50',2);
+  ctx.fillStyle='#fffaf3f5';ctx.fillRect(left,top,width,height);
+  lines.forEach((v,j)=>text(v,left+10,top+32+j*38,30,'#a66b40','left','600'));
+ });
+ if(!hidden)[...key].forEach(i=>label(vals[i].toFixed(1),...pts[i]));
  const count=Math.min(6,Math.max(1,last-first+1));for(let i=0;i<count;i++){const d=count===1?first:Math.round(first+(last-first)*i/(count-1));const date=new Date(d*86400000).toISOString().slice(0,10);text(date.slice(5),x(date),980,29,'#64758d','center')}
 }
 $('exportTrend').onclick=()=>{
@@ -1109,9 +1128,8 @@ $('exportTrend').onclick=()=>{
     const cells=row.slice(1).map(x=>wrap(x,colW-cellPadding*2,ri===0?'600':'400',fontSize));
     return {label:row[0],cells,height:Math.max(1,...cells.map(x=>x.length))*lineHeight+42};
    });
-   const notes=entries.filter(w=>data.pointNotes[w.date]);
-   const noteLines=notes.flatMap(w=>wrap(w.date.slice(5)+'  '+data.pointNotes[w.date],contentWidth-30,'400',32));
-   const headerY=1160+(noteLines.length?60+noteLines.length*44:0),headerH=70,tableH=table.reduce((n,r)=>n+r.height,0);
+   const hidden=$('hideYAxis').checked, shift=hidden?160:0;
+   const headerY=1160-shift,headerH=70,tableH=table.reduce((n,r)=>n+r.height,0);
    const logicalHeight=headerY+headerH+tableH+80;
    // Three pixels per ~467px design width, bounded for mobile canvas limits.
    const scale=Math.min(1,4096/logicalHeight,Math.sqrt(12000000/(1400*logicalHeight)));
@@ -1119,8 +1137,7 @@ $('exportTrend').onclick=()=>{
    ctx.fillStyle='#fff';ctx.fillRect(0,0,1400,logicalHeight);
    ctx.fillStyle='#182a4c';setFont('700',52);ctx.fillText('BODYLOG · Weight Journey',pad,91);
    ctx.fillStyle='#71829e';setFont('400',27);ctx.fillText('体重趋势与阶段记录',pad,138);
-   drawJourneyChart(ctx,entries,phases,setFont);
-   if(noteLines.length){ctx.fillStyle='#a66b40';setFont('600',32);ctx.fillText('旅行 / 饮食备注',pad,1140);setFont('400',32);noteLines.forEach((line,i)=>ctx.fillText(line,pad,1185+i*44));}
+   ctx.save();ctx.translate(0,-shift);drawJourneyChart(ctx,entries,phases,setFont,hidden,wrap);ctx.restore();
    // Table headers and alternating blue / mint phase columns match the chart's phase bars.
    const x0=pad;let y=headerY;
    ctx.fillStyle='#f1f4fa';ctx.fillRect(x0,y,col0,headerH);
